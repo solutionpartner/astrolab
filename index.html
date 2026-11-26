@@ -238,6 +238,66 @@ html.body-anim .reveal.in{opacity:1;transform:none}
   .ph-label{white-space:normal;text-align:center;padding:12px}
 }
 </style>
+<style>
+/* ============================================================
+   ADDED LUXURY SECTIONS — people · missions · tech · partners ·
+   roadmap · press · careers (same design language as the body)
+   ============================================================ */
+/* ---- people ---- */
+.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.07);margin-top:clamp(44px,7vh,70px)}
+.team{background:var(--bg);padding:clamp(28px,3vw,42px) clamp(20px,2.6vw,34px);display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.avatar{position:relative;display:grid;place-items:center;width:76px;height:76px;border-radius:50%;font-family:var(--font-display);font-weight:700;font-size:19px;letter-spacing:.06em;color:var(--ink);border:1px solid rgba(255,255,255,.16);background:radial-gradient(circle at 30% 24%,rgba(255,138,61,.28),rgba(4,6,11,.95) 66%);margin-bottom:6px}
+.avatar::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:1px dashed rgba(94,235,255,.4)}
+.team-role{font-family:var(--font-mono);font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--orange)}
+.team h3{font-family:var(--font-display);font-weight:700;font-size:18px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink);margin:0}
+.team p{font-family:var(--font-ui);font-size:15px;line-height:1.65;color:var(--muted);margin:0}
+
+/* ---- missions log ---- */
+.mislog{margin-top:clamp(44px,7vh,70px);padding:0;list-style:none;border-top:1px solid rgba(255,255,255,.07)}
+.mislog li{display:grid;grid-template-columns:92px 1fr 1.25fr 1.6fr auto;gap:18px;align-items:center;padding:22px 4px;border-bottom:1px solid rgba(255,255,255,.07);font-family:var(--font-ui)}
+.mis-year{font-family:var(--font-display);font-weight:800;font-size:15px;letter-spacing:.08em;color:var(--orange)}
+.mis-id{font-family:var(--font-mono);font-size:12px;letter-spacing:.14em;color:var(--cyan)}
+.mis-dest{font-weight:600;font-size:16px;color:var(--ink);letter-spacing:.02em}
+.mis-obj{font-size:14.5px;color:var(--muted);line-height:1.5}
+.mis-status{justify-self:end;font-family:var(--font-mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--orange);border:1px solid rgba(255,138,61,.4);padding:5px 11px;white-space:nowrap}
+
+/* ---- partners ---- */
+.partners-band{border-top:1px solid rgba(255,255,255,.07);border-bottom:1px solid rgba(255,255,255,.07);background:linear-gradient(180deg,rgba(94,235,255,.035),transparent)}
+.partners-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:rgba(255,255,255,.06);margin-top:clamp(44px,7vh,56px)}
+.partner{background:var(--bg);padding:34px clamp(20px,3vw,40px);display:flex;flex-direction:column;gap:10px;transition:background 300ms ease}
+.partner:hover{background:rgba(94,235,255,.05)}
+.partner-mark{font-family:var(--font-display);font-weight:800;font-size:16px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+.partner-type{font-family:var(--font-ui);font-size:14px;color:var(--muted);line-height:1.55}
+
+/* ---- press ---- */
+.press-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.07);margin-top:clamp(44px,7vh,70px)}
+.press{background:var(--bg);margin:0;padding:clamp(28px,3vw,44px) clamp(22px,3vw,44px);display:flex;flex-direction:column;gap:22px;justify-content:space-between}
+.press-q{font-family:var(--font-ui);font-size:clamp(17px,1.6vw,20px);line-height:1.6;color:var(--ink);margin:0}
+.press-q::before{content:"“";font-family:var(--font-display);color:var(--orange)}
+.press-src{font-family:var(--font-mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--cyan)}
+
+/* ---- careers ---- */
+.careers-band{position:relative;overflow:hidden;border-top:1px solid rgba(255,255,255,.07)}
+.careers-flex{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,80px);align-items:center}
+.role-list{margin:0;padding:0;list-style:none;display:grid;gap:0}
+.role-list li{display:flex;gap:18px;align-items:baseline;padding:18px 4px;border-top:1px solid rgba(255,255,255,.07)}
+.role-list li:last-child{border-bottom:1px solid rgba(255,255,255,.07)}
+.role-loc{font-family:var(--font-mono);font-size:11px;letter-spacing:.2em;color:var(--orange);flex:0 0 auto}
+.role-title{font-family:var(--font-ui);font-size:17px;font-weight:600;color:var(--ink);flex:1}
+.careers-flex .btn-lux{margin-top:36px}
+
+@media (max-width:980px){
+  .team-grid{grid-template-columns:repeat(2,1fr)}
+  .mislog li{grid-template-columns:72px 1fr 1.3fr auto}
+  .careers-flex{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .team-grid,.partners-grid,.press-grid{grid-template-columns:1fr}
+  .mislog li{grid-template-columns:1fr auto;row-gap:6px}
+  .mis-year{order:1}.mis-id{order:2;justify-self:end}.mis-dest{order:3}.mis-status{order:4}
+  .mis-obj{grid-column:1/-1;order:5}
+}
+</style>
 <style>.ph,.ph-light{position:relative;overflow:hidden}.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.ph.ph-light img{position:relative;display:block}</style></head>
 <body style="background:#04060B;color:#E7ECF5">
 <section class="hero" id="top" style="position:relative;height:100vh;width:100%;overflow:hidden;background:#04060B">
@@ -356,14 +416,115 @@ html.body-anim .reveal.in{opacity:1;transform:none}
     </div>
   </section>
 
-  <!-- ============ 04 / THE FUTURE ============ -->
+  <!-- ============ 04 / PEOPLE ============ -->
+  <section class="sec" id="people">
+    <div class="sec-tint" data-parallax><span class="orb orb-a"></span></div>
+    <div class="lux-inner">
+      <p class="kicker reveal">04 — Our People</p>
+      <h2 class="lux-h2 reveal">The minds behind the <span class="sheen">machine</span></h2>
+      <p class="lux-lede reveal">AstroLab is a band of engineers, scientists, and flight directors who treat every orbit as a promise — relentlessly technical, quietly obsessive, and accountable to the second.</p>
+      <div class="team-grid">
+        <article class="team reveal"><span class="avatar">AN</span><span class="team-role">Chief Mission Architect</span><h3>Dr. Aya Nakamura</h3><p>Two decades designing interplanetary trajectories. Approves every payload from first sketch to final flight review.</p></article>
+        <article class="team reveal"><span class="avatar">EV</span><span class="team-role">Flight Operations Director</span><h3>Elena Vasquez</h3><p>Commands the 24/7 operations floor — accountable for every asset, every orbit, every anomaly, in real time.</p></article>
+        <article class="team reveal"><span class="avatar">MC</span><span class="team-role">Propulsion Lead</span><h3>Dr. Marcus Chen</h3><p>Architect of the electric propulsion line. Runs the test stands that qualify each engine before it ever flies.</p></article>
+        <article class="team reveal"><span class="avatar">PR</span><span class="team-role">Deep-Space Comms Engineer</span><h3>Priya Raman</h3><p>Builds the laser and RF links that keep far-flung assets heard across millions of kilometres of void.</p></article>
+        <article class="team reveal"><span class="avatar">TF</span><span class="team-role">Robotics &amp; Automation</span><h3>Tomás Ferreira</h3><p>Designs the free-flying and surface robots that extend our human reach where crew cannot yet go.</p></article>
+        <article class="team reveal"><span class="avatar">IS</span><span class="team-role">Life Support &amp; Habitats</span><h3>Dr. Ingrid Sørensen</h3><p>Leads the habitat programme that turns hostile environments into places people can actually live and work.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 05 / MISSIONS LOG ============ -->
+  <section class="sec" id="missions">
+    <div class="lux-inner">
+      <p class="kicker reveal">05 — Missions Log</p>
+      <h2 class="lux-h2 reveal">A full <span class="sheen">flight</span> record</h2>
+      <p class="lux-lede reveal">Every asset AstroLab has flown — and every one still on the manifest. Logged, reviewed, and archived for the record.</p>
+      <ul class="mislog reveal">
+        <li><span class="mis-year">2022</span><span class="mis-id">AL-01</span><span class="mis-dest">Low Earth Orbit</span><span class="mis-obj">First tech-demo flight of the remote-sensing bus.</span><span class="mis-status">Complete</span></li>
+        <li><span class="mis-year">2024</span><span class="mis-id">AL-05</span><span class="mis-dest">Geostationary Belt</span><span class="mis-obj">Persistent wide-band comms relay validating the RF uplink stack.</span><span class="mis-status">Complete</span></li>
+        <li><span class="mis-year">2026</span><span class="mis-id">AL-11</span><span class="mis-dest">Cislunar Space</span><span class="mis-obj">Navigational pathfinding and transfer-trajectory validation.</span><span class="mis-status">In flight</span></li>
+        <li><span class="mis-year">2028</span><span class="mis-id">AL-17</span><span class="mis-dest">Lunar South Pole</span><span class="mis-obj">First commercial surface cargo landing on the lunar nearside.</span><span class="mis-status">Scheduled</span></li>
+        <li><span class="mis-year">2030</span><span class="mis-id">AL-23</span><span class="mis-dest">Lunar Far Side</span><span class="mis-obj">Radio-quiet science observatory hosting joint research payloads.</span><span class="mis-status">Planned</span></li>
+        <li><span class="mis-year">2032</span><span class="mis-id">AL-29</span><span class="mis-dest">Mars Orbit</span><span class="mis-obj">Reconnaissance and long-haul relay preceding deep-beyond crew.</span><span class="mis-status">Planned</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 06 / TECHNOLOGY ============ -->
+  <section class="sec stats-band" id="technology">
+    <div class="lux-inner">
+      <p class="kicker reveal">06 — Systems &amp; Technology</p>
+      <h2 class="lux-h2 reveal">Astronautics, engineered to <span class="sheen">spec</span></h2>
+      <p class="lux-lede reveal">The core systems AstroLab builds, qualifies, and flies in-house — proven on our own stands and stations before they ever reach a manifest.</p>
+      <div class="caps-grid">
+        <article class="cap reveal">
+          <span class="cap-num">/ 01</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5h8M8 5a1 1 0 0 0-1 1v3a6 6 0 0 0 2 4.5V16M8 5h8m0 0a1 1 0 0 1 1 1v3a6 6 0 0 1-2 4.5V16M10 16h4l-1 4h-2z"/><path d="M12 20v3"/></svg>
+          <h3>Ion Propulsion</h3>
+          <p>Next-generation electric thrusters with high specific impulse and measured thrust — qualified on our own vacuum stands.</p>
+        </article>
+        <article class="cap reveal">
+          <span class="cap-num">/ 02</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="14" r="2.4"/><path d="M9 8h6M9 20h6"/></svg>
+          <h3>Habitat Modules</h3>
+          <p>Pressurised, radiation-shielded living and working volumes with closed-loop life support and docking architecture.</p>
+        </article>
+        <article class="cap reveal">
+          <span class="cap-num">/ 03</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15l5-3 4 2 9-8"/><path d="M3 21h18"/></svg>
+          <h3>Deep-Space Comms</h3>
+          <p>Optical and RF links with autonomous beam pointing, keeping assets reachable across interplanetary distances.</p>
+        </article>
+        <article class="cap reveal">
+          <span class="cap-num">/ 04</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="4"/><path d="M19 10l-5 5M9 14l1.5 4-1.5 2M14 8l4-3M13 13l4 6"/></svg>
+          <h3>Robotics</h3>
+          <p>Free-flying and surface robots for inspection, assembly, and sample retrieval — autonomous, teleoperable, and redundant.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 07 / PARTNERS ============ -->
+  <section class="sec partners-band" id="partners">
+    <div class="lux-inner">
+      <p class="kicker reveal">07 — Partners &amp; Research</p>
+      <h2 class="lux-h2 reveal">A constellation of <span class="sheen">collaboration</span></h2>
+      <p class="lux-lede reveal">AstroLab conducts joint research and flight programmes with public and private institutions across the world — shared payloads, shared risk, shared discovery.</p>
+      <div class="partners-grid">
+        <div class="partner reveal"><span class="partner-mark">European Astro Research</span><span class="partner-type">Public research cohort · joint payload now flying on AL-17.</span></div>
+        <div class="partner reveal"><span class="partner-mark">Northstar Space Consortium</span><span class="partner-type">Private alliance · shared launch cadence and orbital infrastructure.</span></div>
+        <div class="partner reveal"><span class="partner-mark">Helios Institute</span><span class="partner-type">Heliophysics research partner · instruments on the deep-space bus.</span></div>
+        <div class="partner reveal"><span class="partner-mark">Meridian Orbital Trust</span><span class="partner-type">Philanthropic fund · backing the far-side observatory programme.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 08 / ROADMAP ============ -->
+  <section class="sec" id="roadmap">
+    <div class="sec-tint" data-parallax><span class="orb orb-b"></span></div>
+    <div class="lux-inner">
+      <p class="kicker reveal">08 — Road to 2033</p>
+      <h2 class="lux-h2 reveal">The programme is <span class="sheen">fixed</span></h2>
+      <p class="lux-lede reveal">A decade, four phases, one destination. Every stage is a funded, scheduled, flight-critical milestone.</p>
+      <ul class="roadmap">
+        <li class="reveal"><span class="rm-year">2024–26</span><div><p class="rm-title">Foundation</p><p class="rm-desc">Retire risk on propulsion and avionics; complete the cislunar navigation grid design.</p></div></li>
+        <li class="reveal"><span class="rm-year">2027–29</span><div><p class="rm-title">Lunar Presence</p><p class="rm-desc">Land cargo on the Moon; stand up persistent relay and surface power.</p></div></li>
+        <li class="reveal"><span class="rm-year">2030–32</span><div><p class="rm-title">Assembly &amp; Scale</p><p class="rm-desc">Open the orbital assembly yard and begin deep-beyond vehicle construction.</p></div></li>
+        <li class="reveal"><span class="rm-year">2033</span><div><p class="rm-title">Frontier</p><p class="rm-desc">First crew carried beyond Earth orbit and returned home — safely, on schedule.</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 09 / THE FUTURE ============ -->
   <section class="sec" id="future">
     <div class="lux-inner">
       <div class="future-wrap">
         <div class="ph reveal" aria-hidden="true"><img src="future_showcase.jpg" alt="Orbital Depot 2033" loading="lazy">
         </div>
         <div class="future-copy">
-          <p class="kicker reveal">04 — The Future / 2033</p>
+          <p class="kicker reveal">09 — The Future / 2033</p>
           <h2 class="lux-h2 reveal">The road ahead is <span class="sheen">already</span> drawn</h2>
           <p class="lux-lede reveal">The next decade is a fixed program. We build it one milestone at a time — each one a proof, each one a foundation for the next.</p>
           <ul class="roadmap">
@@ -377,11 +538,49 @@ html.body-anim .reveal.in{opacity:1;transform:none}
     </div>
   </section>
 
-  <!-- ============ 05 / CTA ============ -->
+  <!-- ============ 10 / PRESS ============ -->
+  <section class="sec" id="press">
+    <div class="sec-tint" data-parallax><span class="orb orb-b"></span></div>
+    <div class="lux-inner">
+      <p class="kicker reveal">10 — Press &amp; Voices</p>
+      <h2 class="lux-h2 reveal">In the <span class="sheen">words</span> of others</h2>
+      <p class="lux-lede reveal">What our partners and the research community say about flying with AstroLab.</p>
+      <div class="press-grid">
+        <figure class="press reveal"><blockquote class="press-q">AstroLab runs deep-space like a Swiss watch — margins, redundancy, and clockwork discipline at every step.</blockquote><figcaption class="press-src">European Astro Research · Joint Programme Lead</figcaption></figure>
+        <figure class="press reveal"><blockquote class="press-q">The only commercial house we trust with a far-side payload. Their launch record is not luck — it&#39;s process.</blockquote><figcaption class="press-src">Helios Institute · Principal Investigator</figcaption></figure>
+        <figure class="press reveal"><blockquote class="press-q">Every milestone on their 2033 roadmap has shipped on or ahead of schedule. In this industry, that is exceptional.</blockquote><figcaption class="press-src">Northstar Space Consortium · CEO</figcaption></figure>
+        <figure class="press reveal"><blockquote class="press-q">They treat their people the way they treat their hardware — with care, precision, and absolutely no corner-cutting.</blockquote><figcaption class="press-src">Meridian Orbital Trust · Director of Programmes</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 11 / CAREERS ============ -->
+  <section class="sec careers-band" id="careers">
+    <div class="sec-tint" data-parallax><span class="orb orb-a"></span></div>
+    <div class="lux-inner">
+      <div class="careers-flex">
+        <div>
+          <p class="kicker reveal">11 — Careers</p>
+          <h2 class="lux-h2 reveal">Join the <span class="sheen">crew</span></h2>
+          <p class="lux-lede reveal">We hire for one thing above all: the discipline to treat every decision like a flight is riding on it. If that&#39;s how you work, we want to hear from you.</p>
+          <div class="reveal"><a class="btn-lux" href="#contact"><span class="lbl">Open Roles</span><span class="ar">&#8594;</span></a></div>
+        </div>
+        <ul class="role-list reveal">
+          <li><span class="role-loc">LEO</span><span class="role-title">Flight Operations Engineer</span></li>
+          <li><span class="role-loc">LEO</span><span class="role-title">Propulsion Test Specialist</span></li>
+          <li><span class="role-loc">LEO</span><span class="role-title">Deep-Space Comms Architect</span></li>
+          <li><span class="role-loc">HYBRID</span><span class="role-title">Robotics &amp; Autonomy Engineer</span></li>
+          <li><span class="role-loc">LEO</span><span class="role-title">Mission Control — Shift Lead</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 12 / CTA ============ -->
   <section class="sec cta-band" id="contact">
     <div class="sec-tint" data-parallax><span class="orb orb-a"></span></div>
     <div class="lux-inner">
-      <p class="kicker reveal" style="justify-content:center">05 — Join the mission</p>
+      <p class="kicker reveal" style="justify-content:center">12 — Join the mission</p>
       <h2 class="lux-h2 reveal" style="justify-content:center">Ready to leave the <span class="sheen">orbit</span> you know?</h2>
       <p class="cta-sub reveal">Partner with AstroLab for your next launch, research program, or out-of-world infrastructure. One proposal. One flight review. One giant leap.</p>
       <div class="reveal"><a class="btn-lux" href="#mission"><span class="lbl">Start a Mission</span><span class="ar">&#8594;</span></a></div>
@@ -444,7 +643,7 @@ html.body-anim .reveal.in{opacity:1;transform:none}
 "use strict";
 
 /* ---------- shared nav items (one array → nav row + sheet) ---------- */
-var NAV_ITEMS = ['Mission','Crew','Technology','Timeline','Contact'];
+var NAV_ITEMS = ['Mission','People','Missions','Technology','Partners','Roadmap','Press','Careers'];
 
 function renderNav(){
   var box = document.querySelector('.nav-links');
@@ -691,7 +890,7 @@ if(stats.length && !reduced && 'IntersectionObserver' in window){
 }
 
 /* wire existing nav + sheet buttons to section anchors */
-var TARGETS = ['#mission','#future','#capabilities','#stats','#footer'];
+var TARGETS = ['#mission','#people','#missions','#technology','#partners','#roadmap','#press','#careers'];
 function setup(nodes){
   nodes.forEach(function(b,i){
     var sel = TARGETS[i];
