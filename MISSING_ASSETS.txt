@@ -1,8 +1,0 @@
-# AstroLab // Frontier — missing production assets
-# Self-hosted page; these are the only non-provided resources.
-# Styled placeholders are already in place; replace before GC.
-
-future_showcase.jpg
-  - 16:9 cinematic astro render for the "Future / 2033" showcase panel
-  - current: styled .ph placeholder div labeled "PLACEHOLDER: image needed — astro render"
-  - suggested: wide shot of moon/orbital asset in the AstroLab dark palette (#04060B base, orange/cyan accents)
