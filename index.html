@@ -1,4 +1,16 @@
 <!DOCTYPE html>
+<!--
+  ============================================================
+  AstroLab // Frontier — luxury brand page
+  NOTE: all body sections & footer are self-contained (no external
+  deps). Intentionally-styled placeholders stand in for imagery;
+  replace them with real production assets when available.
+
+  MISSING_ASSETS (see MISSING_ASSETS.txt):
+    - future_showcase.jpg | 16:9 cinematic astro render for the
+      "Frontier/2033" showcase panel (styled placeholder in place)
+  ============================================================
+-->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -23,7 +35,8 @@
   --font-ui:'Rajdhani','Titillium Web',system-ui,sans-serif;
   --font-mono:ui-monospace,SFMono-Regular,Menlo,monospace;
 }
-html,body{background:#04060B!important;color:#E7ECF5;margin:0;overflow:hidden;overflow-x:hidden;height:100%}
+html,body{background:#04060B!important;color:#E7ECF5;margin:0;overflow-x:hidden;height:100%}
+html{scroll-behavior:smooth}
 a{color:var(--cyan);text-decoration:none} a:hover{color:var(--ink)}
 *{box-sizing:border-box}
 
@@ -104,6 +117,126 @@ html.anim.play .hint{animation:fade 700ms ease both;animation-delay:1200ms}
   .plate{opacity:1}
   .hint{display:none}
 }
+
+/* ============================================================
+   BODY / FOOTER — luxury sections appended below the hero
+   ============================================================ */
+.lux{position:relative;z-index:5;background:var(--bg)}
+.lux-inner{max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,48px)}
+.sec{padding:clamp(96px,14vh,170px) 0;position:relative}
+.sec-tint{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.sec-tint .orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.16}
+.orb-a{width:520px;height:520px;background:radial-gradient(circle,var(--orange),transparent 70%);top:-120px;left:-140px}
+.orb-b{width:460px;height:460px;background:radial-gradient(circle,var(--cyan),transparent 70%);bottom:-160px;right:-120px}
+
+/* eyebrows + display type */
+.kicker{font-family:var(--font-mono);font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--orange);margin:0 0 22px;display:flex;align-items:center;gap:14px}
+.kicker::before{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--orange));display:inline-block}
+.lux-h2{font-family:var(--font-display);font-weight:800;font-size:clamp(28px,4vw,52px);line-height:1.06;text-transform:uppercase;letter-spacing:.02em;color:var(--ink);margin:0 0 26px}
+.lux-lede{font-family:var(--font-ui);font-size:clamp(16px,1.5vw,19px);font-weight:400;line-height:1.75;color:var(--muted);max-width:56ch;margin:0}
+.mono-tag{font-family:var(--font-mono);font-size:12px;letter-spacing:.2em;color:var(--cyan)}
+
+/* gold sheen */
+.sheen{background:linear-gradient(100deg,#8f6a2d 0%,#E9C77F 25%,#fff7de 45%,#c99e5a 70%,#8f6a2d 100%);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent}
+.anim .sheen,html.body-anim .sheen{animation:sheen 7s linear infinite}
+@keyframes sheen{to{background-position:220% center}}
+
+/* scroll reveal — rest state visible; only .body-anim zeroes it (mirrors hero pattern) */
+.reveal{opacity:1;transform:none;transition:opacity 900ms var(--ease-expo),transform 900ms var(--ease-expo)}
+html.body-anim .reveal{opacity:0;transform:translateY(34px)}
+html.body-anim .reveal.in{opacity:1;transform:none}
+
+/* ---- mission ---- */
+.mission-grid{display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:clamp(28px,5vw,80px);margin-top:clamp(44px,7vh,80px);align-items:start}
+.signal{position:relative;padding:10px 0 0}
+.signal .rings{position:relative;width:min(100%,280px);aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle,var(--orange-12),transparent 70%)}
+.signal .rings::before,.signal .rings::after{content:"";position:absolute;inset:12%;border:1px solid var(--orange-55);border-radius:50%;opacity:.5}
+.signal .rings::after{inset:28%;opacity:.25;border-color:var(--cyan)}
+.signal-core{font-family:var(--font-display);font-weight:900;font-size:clamp(34px,3.4vw,52px);letter-spacing:.02em;color:var(--ink)}
+.signal-core small{display:block;font-family:var(--font-ui);font-weight:500;font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--orange);margin-top:8px}
+.mission-list{margin:30px 0 0;padding:0;list-style:none;display:grid;gap:14px}
+.mission-list li{display:flex;gap:12px;font-family:var(--font-ui);font-size:16px;font-weight:500;color:var(--muted);line-height:1.5}
+.mission-list li b{color:var(--ink)}
+.mission-list .dot{flex:0 0 auto;width:7px;height:7px;margin-top:8px;border-radius:50%;background:var(--orange)}
+
+/* ---- capabilities ---- */
+.caps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.07);margin-top:clamp(44px,7vh,70px)}
+.cap{position:relative;background:var(--bg);padding:clamp(28px,3vw,44px) clamp(20px,2.4vw,34px);min-height:280px;display:flex;flex-direction:column;overflow:hidden;transition:background 300ms ease}
+.cap::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,var(--orange),transparent);transform:scaleX(0);transform-origin:left;transition:transform 500ms var(--ease-expo)}
+.cap:hover{background:rgba(255,138,61,.05)}
+.cap:hover::after{transform:scaleX(1)}
+.cap-num{font-family:var(--font-mono);font-size:12px;letter-spacing:.24em;color:var(--orange);opacity:.85}
+.cap svg{width:44px;height:44px;stroke:var(--cyan);margin:26px 0 18px}
+.cap h3{font-family:var(--font-display);font-weight:700;font-size:18px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin:0 0 12px}
+.cap p{font-family:var(--font-ui);font-size:15px;line-height:1.65;color:var(--muted);margin:0}
+
+/* ---- stats ---- */
+.stats-band{border-top:1px solid rgba(255,255,255,.07);border-bottom:1px solid rgba(255,255,255,.07);background:linear-gradient(180deg,rgba(255,138,61,.04),transparent)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.06)}
+.stat{background:var(--bg);padding:clamp(40px,6vh,64px) 24px;text-align:left}
+.stat-val{font-family:var(--font-display);font-weight:900;font-size:clamp(38px,4.6vw,64px);line-height:1;color:var(--ink);letter-spacing:.01em}
+.stat-val .u{font-size:.5em;color:var(--orange)}
+.stat-label{margin-top:14px;font-family:var(--font-ui);font-size:13px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+
+/* ---- future showcase ---- */
+.future-wrap{display:grid;grid-template-columns:1.12fr .88fr;gap:clamp(28px,5vw,80px);align-items:center}
+.ph{position:relative;aspect-ratio:16/9;border-radius:4px;overflow:hidden;border:1px solid rgba(255,255,255,.1);background:#05070d}
+.ph-grad{position:absolute;inset:0;background:
+  radial-gradient(120% 90% at 20% 10%,rgba(255,138,61,.28),transparent 55%),
+  radial-gradient(120% 90% at 85% 90%,rgba(94,235,255,.22),transparent 55%),
+  linear-gradient(160deg,#0a0f1c,#04060B 60%,#0b0c14)}
+.ph-grad::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 2px,rgba(255,255,255,.03) 2px 3px)}
+.ph-label{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:var(--font-mono);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);background:rgba(4,6,11,.7);border:1px solid rgba(255,255,255,.12);padding:12px 18px;white-space:nowrap}
+.future-copy .lux-h2{margin-bottom:22px}
+.roadmap{margin:30px 0 0;padding:0;list-style:none;display:grid;gap:0}
+.roadmap li{display:flex;gap:18px;padding:20px 0;border-top:1px solid rgba(255,255,255,.07)}
+.roadmap li:last-child{border-bottom:1px solid rgba(255,255,255,.07)}
+.rm-year{font-family:var(--font-display);font-weight:800;font-size:15px;letter-spacing:.12em;color:var(--orange);width:74px;flex:0 0 auto;padding-top:3px}
+.rm-title{font-family:var(--font-ui);font-size:18px;font-weight:600;color:var(--ink);margin:0 0 4px}
+.rm-desc{font-family:var(--font-ui);font-size:15px;color:var(--muted);margin:0;line-height:1.55}
+
+/* ---- CTA ---- */
+.cta-band{position:relative;overflow:hidden;text-align:center}
+.cta-band .sec-tint .orb-a{left:50%;transform:translateX(-50%);top:-200px}
+.cta-sub{font-family:var(--font-ui);font-size:clamp(15px,1.4vw,18px);color:var(--muted);max-width:52ch;margin:0 auto 40px;line-height:1.7}
+.btn-lux{position:relative;display:inline-flex;align-items:center;gap:14px;font-family:var(--font-ui);font-size:14px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);background:transparent;border:1px solid var(--orange);padding:18px 46px;cursor:pointer;overflow:hidden;transition:color 200ms ease}
+.btn-lux::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--orange),#ffb27d);transform:translateY(101%);transition:transform 380ms var(--ease-quint)}
+.btn-lux:hover{color:#04060B}
+.btn-lux:hover::before{transform:translateY(0)}
+.btn-lux .lbl{position:relative;z-index:1}
+.btn-lux .ar{position:relative;z-index:1;font-size:16px;color:var(--orange);transition:color 200ms ease}
+.btn-lux:hover .ar{color:#04060B}
+
+/* ---- footer ---- */
+.lux-footer{border-top:1px solid rgba(255,255,255,.08);background:linear-gradient(180deg,transparent,#06080f);padding:clamp(56px,8vh,96px) 0 40px}
+.foot-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:clamp(28px,4vw,60px);padding-bottom:48px}
+.foot-brand .wordmark{font-size:16px;color:var(--ink)}
+.foot-brand p{font-family:var(--font-ui);font-size:14px;color:var(--muted);line-height:1.7;max-width:32ch;margin:18px 0 0}
+.foot-col h4{font-family:var(--font-mono);font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--orange);margin:0 0 18px}
+.foot-col a,.foot-col button{display:block;background:none;border:0;padding:0;font-family:var(--font-ui);font-size:15px;font-weight:500;color:var(--muted);text-decoration:none;cursor:pointer;margin-bottom:10px;text-align:left;transition:color 160ms ease}
+.foot-col a:hover,.foot-col button:hover{color:var(--orange)}
+.foot-signup{display:flex;border:1px solid rgba(255,255,255,.15);margin-top:14px}
+.foot-signup input{flex:1;min-width:0;background:transparent;border:0;padding:12px 14px;color:var(--ink);font-family:var(--font-ui);font-size:14px;outline:none}
+.foot-signup input::placeholder{color:#6b7787}
+.foot-signup button{border:0;background:var(--orange);color:#04060B;font-family:var(--font-ui);font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:0 18px;cursor:pointer;margin:0;line-height:1}
+.foot-bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid rgba(255,255,255,.08);padding-top:24px;flex-wrap:wrap}
+.foot-legal{display:flex;gap:20px;flex-wrap:wrap}
+.foot-legal button{background:none;border:0;color:#6b7787;font-family:var(--font-ui);font-size:13px;cursor:pointer;padding:0}
+.foot-legal button:hover{color:var(--ink)}
+.foot-sys{font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#55637a}
+
+@media (max-width:900px){
+  .caps-grid{grid-template-columns:repeat(2,1fr)}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .future-wrap{grid-template-columns:1fr}
+  .mission-grid{grid-template-columns:1fr}
+  .foot-top{grid-template-columns:1fr 1fr}
+}
+@media (max-width:520px){
+  .caps-grid,.stats-grid{grid-template-columns:1fr}
+  .foot-top{grid-template-columns:1fr}
+  .ph-label{white-space:normal;text-align:center;padding:12px}
+}
 </style>
 </head>
 <body style="background:#04060B;color:#E7ECF5">
@@ -145,6 +278,169 @@ html.anim.play .hint{animation:fade 700ms ease both;animation-delay:1200ms}
   <div class="hint" id="hint"><span class="hint-long">navigate the mission — move cursor</span><span class="hint-short">move cursor</span></div>
 
 </section>
+
+<main class="lux">
+
+  <!-- ============ 01 / MISSION ============ -->
+  <section class="sec" id="mission">
+    <div class="sec-tint" data-parallax><span class="orb orb-a"></span></div>
+    <div class="lux-inner">
+      <p class="kicker reveal">01 — Mission</p>
+      <h2 class="lux-h2 reveal">Engineered for the <span class="sheen">edge</span><br>of human reach</h2>
+      <p class="lux-lede reveal">AstroLab exists for a single purpose: to make deep space a working place — not a spectacle. We design, build, and operate the infrastructure that lets humans and machines live and work beyond low Earth orbit, with the precision of a lab and the ambition of an expedition.</p>
+
+      <div class="mission-grid">
+        <div class="signal reveal">
+          <div class="rings">
+            <div class="signal-core">400<small>km · operating ceiling</small></div>
+          </div>
+        </div>
+        <div class="reveal">
+          <p class="lux-lede">We are an astronautics laboratory — a private house of research, engineering, and mission operations. Every project is run to flight-ready discipline: redundancy, margins, telemetry, and zero tolerance for ambiguity.</p>
+          <ul class="mission-list">
+            <li><span class="dot"></span><span><b>Decades of orbital heritage</b> across science, propulsion, and mission control.</span></li>
+            <li><span class="dot"></span><span><b>In-house capability</b> — from payload design to launch integration and ops.</span></li>
+            <li><span class="dot"></span><span><b>A luxury standard of care</b> applied to the most unforgiving environment known.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 02 / CAPABILITIES ============ -->
+  <section class="sec stats-band" id="capabilities">
+    <div class="lux-inner">
+      <p class="kicker reveal">02 — Capabilities</p>
+      <h2 class="lux-h2 reveal">A full deck of <span class="sheen">orbital</span> capability</h2>
+      <div class="caps-grid">
+        <article class="cap reveal">
+          <span class="cap-num">/ 01</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg>
+          <h3>Deep-Space Research</h3>
+          <p>Missions and instruments for planetary science, heliophysics, and microgravity — designed, integrated, and flown end to end.</p>
+        </article>
+        <article class="cap reveal">
+          <span class="cap-num">/ 02</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg>
+          <h3>Propulsion R&amp;D</h3>
+          <p>Advanced chemical and electric propulsion systems, tested on our own stands and validated for real transfer trajectories.</p>
+        </article>
+        <article class="cap reveal">
+          <span class="cap-num">/ 03</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h5l2.5-6 4 12 2.5-6h6"/></svg>
+          <h3>Mission Control</h3>
+          <p>24/7 flight operations, telemetry, and navigation desks that keep every asset live, tracked, and under human command.</p>
+        </article>
+        <article class="cap reveal">
+          <span class="cap-num">/ 04</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="3" x2="21" y2="21"/><circle cx="9" cy="9" r="5"/><path d="m14 14 7-7M15 6h3v3"/></svg>
+          <h3>Orbital Logistics</h3>
+          <p>Scheduled, high-precision cargo and crew resupply — rendezvous, docking, and return services executed on the clock.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 03 / STATS ============ -->
+  <section class="sec" id="stats">
+    <div class="sec-tint" data-parallax><span class="orb orb-b"></span></div>
+    <div class="lux-inner">
+      <p class="kicker reveal">03 — By the numbers</p>
+      <h2 class="lux-h2 reveal">Evidence, not <span class="sheen">promise</span></h2>
+      <div class="stats-grid">
+        <div class="stat reveal"><div class="stat-val" data-count="34" data-suffix="+">0<span class="u">+</span></div><div class="stat-label">Years of orbital work</div></div>
+        <div class="stat reveal"><div class="stat-val" data-count="128">0</div><div class="stat-label">Missions flown</div></div>
+        <div class="stat reveal"><div class="stat-val"><span data-count="99.8">0</span><span class="u">%</span></div><div class="stat-label">On-time launch record</div></div>
+        <div class="stat reveal"><div class="stat-val" data-count="2400" data-suffix="k">0<span class="u">k</span></div><div class="stat-label">Personnel-hours of ops</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 04 / THE FUTURE ============ -->
+  <section class="sec" id="future">
+    <div class="lux-inner">
+      <div class="future-wrap">
+        <div class="ph reveal" aria-hidden="true">
+          <div class="ph-grad"></div>
+          <span class="ph-label">PLACEHOLDER: image needed &mdash; astro render</span>
+        </div>
+        <div class="future-copy">
+          <p class="kicker reveal">04 — The Future / 2033</p>
+          <h2 class="lux-h2 reveal">The road ahead is <span class="sheen">already</span> drawn</h2>
+          <p class="lux-lede reveal">The next decade is a fixed program. We build it one milestone at a time — each one a proof, each one a foundation for the next.</p>
+          <ul class="roadmap">
+            <li class="reveal"><span class="rm-year">2027</span><div><p class="rm-title">Lunar Surface Cargo Line</p><p class="rm-desc">First commercial payload landing on the lunar nearside.</p></div></li>
+            <li class="reveal"><span class="rm-year">2029</span><div><p class="rm-title">Cislunar Relay Network</p><p class="rm-desc">Persistent comms and navigation backhaul between Earth and Moon.</p></div></li>
+            <li class="reveal"><span class="rm-year">2031</span><div><p class="rm-title">Orbital Assembly Yard</p><p class="rm-desc">Dedicated station for assembling vehicles beyond Earth orbit.</p></div></li>
+            <li class="reveal"><span class="rm-year">2033</span><div><p class="rm-title">First Deep-Beyond Crew</p><p class="rm-desc">Human presence carried to the Moon well, and returned safely home.</p></div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 05 / CTA ============ -->
+  <section class="sec cta-band" id="contact">
+    <div class="sec-tint" data-parallax><span class="orb orb-a"></span></div>
+    <div class="lux-inner">
+      <p class="kicker reveal" style="justify-content:center">05 — Join the mission</p>
+      <h2 class="lux-h2 reveal" style="justify-content:center">Ready to leave the <span class="sheen">orbit</span> you know?</h2>
+      <p class="cta-sub reveal">Partner with AstroLab for your next launch, research program, or out-of-world infrastructure. One proposal. One flight review. One giant leap.</p>
+      <div class="reveal"><a class="btn-lux" href="#mission"><span class="lbl">Start a Mission</span><span class="ar">&#8594;</span></a></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="lux-footer" id="footer">
+  <div class="lux-inner">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="brand" href="#top" aria-label="AstroLab — back to the top">
+          <svg width="32" height="32" viewBox="0 0 32 32" role="img" aria-label="AstroLab Frontier">
+            <circle cx="16" cy="16" r="4.5" fill="#FF8A3D"/>
+            <ellipse cx="16" cy="16" rx="15" ry="6" fill="none" stroke="#FF8A3D" stroke-width="1.4" opacity=".85"/>
+            <ellipse cx="16" cy="16" rx="6" ry="15" fill="none" stroke="#FF8A3D" stroke-width="1.4" opacity=".4" transform="rotate(35 16 16)"/>
+          </svg>
+          <span class="wordmark">AstroLab</span>
+        </a>
+        <p>A luxury astronautics laboratory — building the working infrastructure of the space age, one flight at a time.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Explore</h4>
+        <a href="#mission">Mission</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#stats">By the numbers</a>
+        <a href="#future">The future</a>
+      </div>
+      <div class="foot-col">
+        <h4>Company</h4>
+        <a href="#mission">About</a>
+        <a href="#contact">Careers</a>
+        <a href="#contact">Newsroom</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="foot-col">
+        <h4>Stay in orbit</h4>
+        <p style="font-family:var(--font-ui);font-size:14px;color:var(--muted);line-height:1.6;margin:0">Mission briefs, launch windows, and dispatches. One email a month.</p>
+        <form class="foot-signup" id="signup">
+          <input type="email" placeholder="you@orbit.com" aria-label="Email address" required>
+          <button type="submit">Send</button>
+        </form>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span class="foot-sys">&copy; <span id="yr"></span> AstroLab // Frontier</span>
+      <div class="foot-legal">
+        <button type="button">Privacy</button>
+        <button type="button">Terms</button>
+        <button type="button">Governance</button>
+      </div>
+    </div>
+  </div>
+</footer>
+
 <script>
 (function(){
 "use strict";
@@ -319,6 +615,112 @@ initBurger();
 initClips();
 initPlate();
 runEntrance();
+})();
+</script>
+
+<script>
+/* ---------- body: reveal, parallax, count-up, nav anchors ---------- */
+(function(){
+"use strict";
+var reduced = matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* persistent toggle for body animation (hero's .anim class is removed after entrance) */
+if(!reduced) document.documentElement.classList.add('body-anim');
+
+/* scroll-reveal fade-ups */
+var re = document.querySelectorAll('.reveal');
+if(re.length){
+  if(reduced){
+    re.forEach(function(el){ el.classList.add('in'); });
+  } else {
+    if('IntersectionObserver' in window){
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+        });
+      }, {threshold:.14, rootMargin:'0px 0px -8% 0px'});
+      re.forEach(function(el){ io.observe(el); });
+    } else { re.forEach(function(el){ el.classList.add('in'); }); }
+  }
+}
+
+/* parallax drift on decorative orbs */
+if(!reduced){
+  var layers = document.querySelectorAll('[data-parallax]');
+  if(layers.length){
+    var ticking = false;
+    var applyP = function(){
+      ticking = false;
+      var h = window.innerHeight;
+      layers.forEach(function(l){
+        var r = l.getBoundingClientRect();
+        if(r.bottom < 0 || r.top > h) return;
+        var mid = (r.top + r.bottom)/2 - h/2;
+        l.style.transform = 'translateY(' + (mid * -0.045) + 'px)';
+      });
+    };
+    window.addEventListener('scroll', function(){
+      if(!ticking){ requestAnimationFrame(applyP); ticking = true; }
+    }, {passive:true});
+    applyP();
+  }
+}
+
+/* count-up stats */
+var stats = document.querySelectorAll('[data-count]');
+if(stats.length && !reduced && 'IntersectionObserver' in window){
+  var io2 = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(!en.isIntersecting) return;
+      var el = en.target;
+      io2.unobserve(el);
+      var target = parseFloat(el.getAttribute('data-count'));
+      var decimals = (target % 1 !== 0) ? 1 : 0;
+      var dur = 1600, t0 = null;
+      function fmt(v){ return v.toFixed(decimals); }
+      function step(ts){
+        if(!t0) t0 = ts;
+        var p = Math.min(1,(ts-t0)/dur);
+        var eased = 1 - Math.pow(1-p,3);
+        el.textContent = fmt(target*eased);
+        if(p<1) requestAnimationFrame(step); else el.textContent = fmt(target);
+      }
+      requestAnimationFrame(step);
+    });
+  }, {threshold:.4});
+  stats.forEach(function(el){ io2.observe(el); });
+} else {
+  stats.forEach(function(el){ el.textContent = parseFloat(el.getAttribute('data-count')); });
+}
+
+/* wire existing nav + sheet buttons to section anchors */
+var TARGETS = ['#mission','#future','#capabilities','#stats','#footer'];
+function setup(nodes){
+  nodes.forEach(function(b,i){
+    var sel = TARGETS[i];
+    if(!sel) return;
+    b.addEventListener('click', function(){
+      var t = document.querySelector(sel);
+      if(t) t.scrollIntoView({behavior:'smooth'});
+    });
+  });
+}
+setup(document.querySelectorAll('.nav-link'));
+setup(document.querySelectorAll('.sheet-link'));
+
+/* footer year */
+var yr = document.getElementById('yr');
+if(yr) yr.textContent = new Date().getFullYear();
+
+/* signup fake-submit */
+var sf = document.getElementById('signup');
+if(sf) sf.addEventListener('submit', function(e){
+  e.preventDefault();
+  var btn = sf.querySelector('button');
+  btn.textContent = 'In orbit';
+  btn.style.background = 'transparent'; btn.style.color = '#5EEBFF';
+  btn.style.border = '1px solid #5EEBFF';
+  sf.querySelector('input').value = '';
+});
 })();
 </script>
 </body>
